@@ -26,7 +26,7 @@ input,select,textarea{width:100%;min-height:44px;border:2px solid var(--line);bo
 <style>
 .hero{background:var(--hero);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 26px;border-radius:0 0 32px 32px}
 .hero>div{max-width:680px;margin:auto}.hero button{background:#ffffff26;color:#fff;min-width:44px;padding:8px}
-.plate{display:block;width:min(100%,400px);margin:4px auto 0}
+.plate{display:block;width:min(100%,310px);margin:4px auto 0}
 .macro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
 .macro b{font-size:20px;display:block;line-height:1.2}.macro span{font-size:14px}
 .bar{height:8px;border-radius:8px;background:#ffffff40;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;border-radius:8px}
@@ -40,8 +40,11 @@ input,select,textarea{width:100%;min-height:44px;border:2px solid var(--line);bo
 <main>
 <style>
 .add{background:var(--panel);border-radius:22px;padding:14px;margin-top:18px}
-.add textarea{border:0;resize:vertical;min-height:62px}
-.cam{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.inp{position:relative;margin-top:8px}.inp input{border:0;min-height:56px;font-size:18px;padding-right:52px}.inp button{position:absolute;right:4px;top:6px;background:none;padding:8px 14px}
+.sug{display:flex;width:100%;align-items:center;gap:12px;background:var(--bg);margin-top:8px;text-align:start;padding:8px 8px 8px 14px;font-weight:500}.sug span{flex:1;line-height:1.25}.sug small,.en small{display:block;color:var(--soft);font-size:14px;font-weight:400}.sug b{font-size:18px}.sug i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--act);color:var(--on);display:grid;place-items:center;font:700 24px/1 Gabarito,sans-serif}.sug.q i{background:var(--panel);color:var(--act)}
+.er{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);padding:6px 0}.er>b{min-width:30px;text-align:center}.er>button{flex:none;width:44px;padding:0;font-size:22px}.er>.en{flex:1;width:auto;background:none;text-align:start;padding:6px 0;font-size:16px;font-weight:500;line-height:1.3}
+#dlg:not(.more) .x{display:none}#dlg:not(.more) .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
 .cam button{background:var(--bg);display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.15;min-height:56px;padding:8px}
 .cam svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--act);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #msg{margin-top:10px;font-weight:500}.favs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px}.favs button{flex:none;background:var(--bg);font-weight:500}
@@ -50,23 +53,18 @@ input,select,textarea{width:100%;min-height:44px;border:2px solid var(--line);bo
 .glasses{display:flex;gap:5px;height:46px;margin:12px 0}.glasses i{flex:1;border:2px solid var(--w);border-top:0;border-radius:2px 2px 8px 8px;background:linear-gradient(to top,var(--w) var(--h),transparent var(--h))}
 .nut{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px 28px}.nut .bar{background:var(--line)}
 </style>
- <div id="inst" class="add" hidden><h3>Leg die App zuerst auf den Home-Bildschirm</h3><p>Am iPhone: in Safari auf Teilen tippen, dann auf „Zum Home-Bildschirm“. Öffne sie danach über das Symbol und trag erst dort etwas ein, denn Safari und die App speichern getrennt.</p></div>
- <div id="hint" class="add" hidden><h3>Berechne dein Tagesziel</h3><p class="sm">Bis dahin rechnet die App mit 2.000 kcal.</p><button class="go" id="hintgo" style="margin-top:10px">Ziel berechnen</button></div>
  <div class="add">
-  <label for="food"><h3>Was hast du gegessen?</h3></label>
-  <textarea id="food" placeholder="z. B. 2 Semmeln mit Butter und Schinken, 1 Verlängerter" style="margin-top:8px"></textarea>
-  <div class="cam">
-   <button id="bplate"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11H3V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>Teller-Foto</button>
-   <button id="blabel"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Nährwert&shy;tabelle</button>
-   <button id="bcode"><svg viewBox="0 0 24 24"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M20 5v14"/></svg>Barcode</button>
-   <button id="bfind"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg>Produkt suchen</button>
-  </div>
-  <div class="row"><button class="go" id="bgo" style="flex:1">Auswerten</button><button class="txt" id="bman">Selbst eintragen</button></div>
+  <form id="ff" style="scroll-margin-top:10px"><label for="food"><h3>Was hast du gegessen?</h3></label>
+  <div class="inp"><input id="food" enterkeyhint="done" autocomplete="off" autocapitalize="off" placeholder="z. B. 2 Semmeln, Butter, Kaffee"><button type="button" id="clr" aria-label="Eingabe löschen" hidden>✕</button></div></form>
+  <div id="prev"></div><button class="go" id="bgo" style="width:100%;margin-top:10px" hidden></button><button class="txt" id="bai" hidden>Lieber von der KI auswerten lassen</button>
+  <div class="favs" id="favs" aria-label="Oft gegessen"></div>
+  <div class="cam"><button id="bplate"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11H3V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>Foto</button><button id="bcode"><svg viewBox="0 0 24 24"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M20 5v14"/></svg>Barcode</button><button id="bfind"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg>Suche</button></div>
   <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
   <div id="msg" role="status"></div><button id="bstop" class="txt" hidden>Abbrechen</button><button id="tokey" class="txt" hidden>Schlüssel eintragen</button>
-  <div class="favs" id="favs"></div>
  </div>
- <div id="list"></div>
+ <div id="list"></div><button class="txt" id="bman">Eigenes Essen mit Nährwerten anlegen</button>
+ <div id="inst" class="add" hidden><h3>Leg die App zuerst auf den Home-Bildschirm</h3><p>Am iPhone: in Safari auf Teilen tippen, dann auf „Zum Home-Bildschirm“. Öffne sie danach über das Symbol und trag erst dort etwas ein, denn Safari und die App speichern getrennt.</p></div>
+ <div id="hint" class="add" hidden><h3>Berechne dein Tagesziel</h3><p class="sm">Bis dahin rechnet die App mit 2.000 kcal.</p><button class="go" id="hintgo" style="margin-top:10px">Ziel berechnen</button></div>
  <div class="water"><div class="row sp"><h3>Wasser</h3><b id="wtxt"></b></div><div class="glasses" id="glasses" aria-hidden="true"></div>
   <div class="row"><button id="w250" style="background:var(--bg);flex:1">+ 250 ml</button><button id="w500" style="background:var(--bg);flex:1">+ 500 ml</button><button id="wback" style="background:var(--bg)" aria-label="250 ml abziehen">−</button></div></div>
  <h2>Zucker, Salz und Vitamine</h2><div class="nut" id="nut"></div>
@@ -133,11 +131,12 @@ dialog{border:0;padding:0;margin:auto auto 0;width:min(100%,680px);max-width:100
  <div class="row sp"><h3 id="dh">Stimmt das so?</h3><button id="dx" aria-label="Schließen">✕</button></div>
  <p class="tot" id="dtot"></p><p id="dmac" class="sm"></p><p id="dnote" style="margin-top:6px"></p><p id="dsrc" class="sm"></p><iframe id="dsug" title="Google-Suchvorschläge" sandbox="allow-popups allow-popups-to-escape-sandbox" hidden style="width:100%;height:60px;border:0"></iframe>
  <div id="items" style="margin-top:12px"></div>
- <button class="txt" id="iadd">+ Zutat hinzufügen</button>
+ <button class="txt x" id="iadd">+ Zutat hinzufügen</button>
  <div id="fixbox"><label for="fix">Etwas falsch erkannt?</label><div class="row" style="flex-wrap:nowrap"><input id="fix" placeholder="z. B. war Topfen, kein Joghurt"><button id="bfix" style="flex:none">Korrigieren</button></div><p id="fmsg" role="status"></p></div>
- <div class="row" style="margin:16px 0;flex-wrap:nowrap"><label style="flex:1">Mahlzeit<select id="dmeal"></select></label><label style="flex:1">Datum<input type="date" id="ddate"></label></div>
+ <button class="txt" id="dmore">Mehr Details</button>
+ <div class="row x" style="margin:16px 0;flex-wrap:nowrap"><label style="flex:1">Mahlzeit<select id="dmeal"></select></label><label style="flex:1">Datum<input type="date" id="ddate"></label></div>
  <button class="go" id="dsave" style="width:100%">Eintragen</button>
  <div class="row sp"><button class="txt" id="dfav">Als Favorit merken</button><button class="txt" id="ddel">Löschen</button></div>
 </div></dialog>
 
-<script src="ki.js"></script><script src="app.js"></script></body></html>
+<script src="ki.js"></script><script src="eingabe.js"></script><script src="app.js"></script></body></html>
