@@ -32,7 +32,7 @@ async function connect(){await openDB();let o=null;try{o=DB?await idb('readonly'
 /* ---------- Open Food Facts ---------- */
 const OF='product_name_de,product_name,brands,quantity,serving_quantity,nutriments,code';
 const MAP={kcal:['energy-kcal',1],p:['proteins',1],c:['carbohydrates',1],f:['fat',1],gesf:['saturated-fat',1],zucker:['sugars',1],ballast:['fiber',1],salz:['salt',1],calcium:['calcium',1e3],eisen:['iron',1e3],magnesium:['magnesium',1e3],kalium:['potassium',1e3],vitc:['vitamin-c',1e3],vitd:['vitamin-d',1e6],b12:['vitamin-b12',1e6],folat:['vitamin-b9',1e6]};
-function offItem(p){const n=p?.nutriments||{};let kc=n['energy-kcal_100g'];if(kc==null&&n['energy_100g']!=null)kc=n['energy_100g']/4.184;if(kc==null)return null;const br=Array.isArray(p.brands)?p.brands[0]:String(p.brands||'').split(',')[0],nm=p.product_name_de||p.product_name||'Produkt';
+function offItem(p){const n=p?.nutriments||{};let kc=n['energy-kcal_100g'];if(kc==null&&n['energy_100g']!=null)kc=n['energy_100g']/4.184;if(kc==null)return null;const br=String(Array.isArray(p.brands)?p.brands[0]||'':p.brands||'').split(',')[0].replace(/^[a-z]{2}:/,'').trim(),nm=p.product_name_de||p.product_name||'Produkt';
  const o={name:(br&&!nm.toLowerCase().includes(br.toLowerCase())?br+' ':'')+nm,g:100};o.name=o.name.slice(0,80);for(const[k,[f,m]]of Object.entries(MAP))o[k]=num(n[f+'_100g'])*m;o.kcal=num(kc);return{o,g:num(p.serving_quantity)||100,code:String(p.code||'')}}
 const scale=(o,g)=>{const x={...o,g};for(const k of K)x[k]=num(o[k])*g/100;return x};
 async function get(u){let r;try{r=await fetch(u)}catch{throw{code:navigator.onLine===false?'offline':'net'}}if(r.status===404)return null;if(!r.ok)throw{code:'off'};return r.json()}
